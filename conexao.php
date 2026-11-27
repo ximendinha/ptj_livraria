@@ -9,8 +9,7 @@ try {
     //cria uma nova conexão PDO com o banco de dados usando as variáveis fornecidas
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     //lança uma exceção se houver algum erro na conexão
-
-    echo "Conectado ao banco!";
+    
 } catch (PDOException $e) {
     echo "Erro na conexão: " . $e->getMessage();
     //mostra a mensagem de erro caso a conexão falhe
