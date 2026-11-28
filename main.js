@@ -15,4 +15,16 @@ document.getElementById("fechar-modal").addEventListener("click", () => {
   modal.close();
 });
 
-console.log("main.js carregou");
+const modalExcluir = document.getElementById("modal-excluir");
+
+document.querySelectorAll(".btn-excluir").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    modalExcluir.querySelector('[name="id"]').value = botao.dataset.id;
+    document.getElementById("excluir-titulo").textContent = botao.dataset.titulo;
+    modalExcluir.showModal();
+  });
+});
+
+document.getElementById("cancelar-excluir").addEventListener("click", () => {
+  modalExcluir.close();
+});

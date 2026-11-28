@@ -13,8 +13,4 @@ require_once "conexao.php";
     $stmt->execute([':id' => $id]);
 }
 
-header('Location: index.php');
-// Redireciona de volta para a página principal após a exclusão do livro.
-exit;
-
 ?>

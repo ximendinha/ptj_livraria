@@ -101,11 +101,11 @@ if (!empty($_GET['busca'])) {
                       Editar
                     </button>
                     <!-- O link de edição envia o ID do livro para o arquivo editar.php, que irá carregar os dados do livro para edição -->
-                    <form method="POST" action="delete.php" onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
-                      <input type="hidden" name="id" value="<?php echo (int) $livro['id']; ?>">
-                      <button type="submit" class="btn-excluir">Excluir</button>
-                      <!-- O botão de exclusão envia o ID do livro para o arquivo delete.php, que irá processar a exclusão do livro no banco de dados -->
-                    </form>
+                    <button type="button" class="btn-excluir"
+                      data-id="<?php echo (int) $livro['id']; ?>"
+                      data-titulo="<?php echo htmlspecialchars($livro['titulo'], ENT_QUOTES, 'UTF-8'); ?>">
+                      Excluir
+                    </button>
                   </td>
                   </tr>
                 <?php endforeach; ?>
@@ -148,6 +148,23 @@ if (!empty($_GET['busca'])) {
         </div>
       </form>
     </dialog>
+
+    <dialog id="modal-excluir" class="modal">
+      <h2>Excluir este livro?</h2>
+      <p class="subtitulo">
+      O livro <strong id="excluir-titulo"></strong> será removido
+      permanentemente do acervo. Esta ação não pode ser desfeita.
+      </p>
+
+    <form method="post" action="delete.php">
+      <input type="hidden" name="id">
+
+      <div class="modal-botoes">
+        <button type="button" id="cancelar-excluir" class="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn-excluir-confirmar">Excluir livro</button>
+      </div>
+    </form>
+  </dialog>
 
     <script src="main.js"></script>
   </body>
