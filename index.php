@@ -34,6 +34,7 @@ $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
             <th>Autor</th>
             <th>Valor</th>
             <th>Quantidade</th>
+            <th>Ações</th>
           </tr>
         </thead>
         <tbody> <!-- Corpo da tabela -->
@@ -45,7 +46,14 @@ $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
               <td><?php echo htmlspecialchars($livro['quantidade'], ENT_QUOTES, 'UTF-8'); ?></td>
               <!--o ENT_QUOTES é usado para escapar aspas simples e duplas, evitando problemas de segurança como XSS (Cross-Site Scripting)-->
               <!-- UTF-8 é usado para garantir que os caracteres especiais sejam exibidos corretamente na página -->
-            </tr>
+              <td>
+                <form method="POST" action="delete.php" onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
+                  <input type="hidden" name="id" value="<?php echo $livro['id']; ?>">
+                  <button type="submit">Excluir</button>
+                  <!-- O botão de exclusão envia o ID do livro para o arquivo delete.php, que irá processar a exclusão do livro no banco de dados -->
+                </form>
+              </td>
+              </tr>
           <?php endforeach; ?>
         </tbody>
       </table>
