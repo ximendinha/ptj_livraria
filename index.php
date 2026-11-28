@@ -3,6 +3,22 @@ require_once "conexao.php";
 
 $sql = "SELECT * FROM livros";
 $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+
+$resumo = $pdo->query("
+    SELECT COUNT(*) AS total_titulos,
+           COALESCE(SUM(quantidade), 0) AS total_exemplares,
+           COALESCE(SUM(valor * quantidade), 0) AS valor_estoque
+    FROM livros
+")->fetch(PDO::FETCH_ASSOC);
+
+$_GET['busca'] = $_GET['busca'] ?? '';
+if (!empty($_GET['busca'])) {
+    $busca = '%' . $_GET['busca'] . '%';
+    $sql = "SELECT * FROM livros WHERE titulo LIKE :busca OR autor LIKE :busca";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':busca' => $busca]);
+    $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
 
 <!doctype html>
@@ -25,6 +41,25 @@ $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     </header>
 
   <main>
+    <section>
+      <h2>Livros cadastrados</h2>
+      <div class="cards">
+        <div class="card">
+          <span>Livros no acervo:</span>
+          <!--span é o rotulo do card, e strong é o valor do card-->
+          <strong><?php echo (int) $resumo['total_titulos']; ?></strong>
+        </div>
+
+        <div class="card">
+          <span>Exemplares disponíveis:</span>
+          <strong><?php echo (int) $resumo['total_exemplares']; ?></strong>
+        </div>
+      </div>
+    </section>
+    <form method="get" action="index.php">
+      <input type="text" name="busca" placeholder="Buscar por título ou autor">
+      <button type="submit">Buscar</button>
+    </form>
     <section>
       <h2>Livros cadastrados</h2> 
       <table> <!-- Tabela para exibir os livros cadastrados -->

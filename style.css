@@ -1,3 +1,23 @@
-section {
-  text-align: left;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card span {
+  display: block;
+  font-size: 14px;
+  color: #666;
+}
+
+.card strong {
+  font-size: 28px;
 }
