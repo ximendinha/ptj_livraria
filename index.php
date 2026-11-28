@@ -26,23 +26,25 @@ $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
   <main>
     <section>
-      <h2>Livros cadastrados</h2>
-      <table>
-        <thead>
-          <tr>
+      <h2>Livros cadastrados</h2> 
+      <table> <!-- Tabela para exibir os livros cadastrados -->
+        <thead> <!-- Cabeçalho da tabela -->
+          <tr> <!--cria as linhas na tabela-->
             <th>Título</th>
             <th>Autor</th>
             <th>Valor</th>
             <th>Quantidade</th>
           </tr>
         </thead>
-        <tbody>
-          <?php foreach ($livros as $livro): ?>
+        <tbody> <!-- Corpo da tabela -->
+          <?php foreach ($livros as $livro): ?> <!--foreach para percorrer o array de livros e exibir cada livro em uma linha da tabela-->
             <tr>
-              <td><?php echo htmlspecialchars($livro['titulo']); ?></td>
-              <td><?php echo htmlspecialchars($livro['autor']); ?></td>
-              <td><?php echo htmlspecialchars($livro['valor']); ?></td>
-              <td><?php echo htmlspecialchars($livro['quantidade']); ?></td>
+              <td><?php echo htmlspecialchars($livro['titulo'], ENT_QUOTES, 'UTF-8'); ?></td>
+              <td><?php echo htmlspecialchars($livro['autor'], ENT_QUOTES, 'UTF-8'); ?></td>
+              <td><?php echo htmlspecialchars($livro['valor'], ENT_QUOTES, 'UTF-8'); ?></td>
+              <td><?php echo htmlspecialchars($livro['quantidade'], ENT_QUOTES, 'UTF-8'); ?></td>
+              <!--o ENT_QUOTES é usado para escapar aspas simples e duplas, evitando problemas de segurança como XSS (Cross-Site Scripting)-->
+              <!-- UTF-8 é usado para garantir que os caracteres especiais sejam exibidos corretamente na página -->
             </tr>
           <?php endforeach; ?>
         </tbody>
