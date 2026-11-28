@@ -47,6 +47,11 @@ $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
               <!--o ENT_QUOTES é usado para escapar aspas simples e duplas, evitando problemas de segurança como XSS (Cross-Site Scripting)-->
               <!-- UTF-8 é usado para garantir que os caracteres especiais sejam exibidos corretamente na página -->
               <td>
+                <a href="editar.php?id=<?php echo (int) $livro['id']; ?>">Editar</a>
+                <!-- O link de edição envia o ID do livro para o arquivo editar.php, que irá carregar os dados do livro para edição -->
+              </td>
+              
+              <td>
                 <form method="POST" action="delete.php" onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
                   <input type="hidden" name="id" value="<?php echo $livro['id']; ?>">
                   <button type="submit">Excluir</button>

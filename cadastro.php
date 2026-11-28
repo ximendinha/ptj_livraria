@@ -4,9 +4,9 @@
 require_once "conexao.php";
 
 // pegar os dados que vieram do formulário
-$titulo     = $_POST["titulo"];
-$autor      = $_POST["autor"];
-$valor      = $_POST["valor"];
+$titulo = $_POST["titulo"];
+$autor = $_POST["autor"];
+$valor = $_POST["valor"];
 $quantidade = $_POST["quantidade"];
 
 //preparar o comando SQL com marcadores
