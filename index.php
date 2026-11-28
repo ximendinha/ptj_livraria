@@ -16,15 +16,13 @@ $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
   <body>
     <header>
-    <section>
       <nav>
         <ul>
           <li><a>Home</a></li>
           <li><a href="cadastro.html">Cadastro</a></li>
         </ul>
       </nav>
-    </section>
-  </header>
+    </header>
 
   <main>
     <section>
