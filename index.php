@@ -1,9 +1,11 @@
 <?php
 require_once "conexao.php";
 
+//mostra os livros 
 $sql = "SELECT * FROM livros";
 $livros = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
+//contagem de livros e quais livros tem
 $resumo = $pdo->query("
     SELECT COUNT(*) AS total_titulos,
            COALESCE(SUM(quantidade), 0) AS total_exemplares,
@@ -11,6 +13,7 @@ $resumo = $pdo->query("
     FROM livros
 ")->fetch(PDO::FETCH_ASSOC);
 
+//busca de livro
 $_GET['busca'] = $_GET['busca'] ?? '';
 if (!empty($_GET['busca'])) {
     $busca = '%' . $_GET['busca'] . '%';
@@ -36,73 +39,116 @@ if (!empty($_GET['busca'])) {
     <div class="app">
 
       <aside class="sidebar">
-        <div class="logo">estrelinhas</div>
+        <div class="logo">entrelinhas</div>
         <nav>
-          <a href="index.php" class="active">Home</a>
+          <a href="index.php" class="ativo">Home</a>
           <a href="cadastro.html"> + Adicionar Livro</a>
         </nav>
       </aside>
 
-    <main>
-      <section>
-        <h2>Histórias bem organizadas</h2>
-        <p>Gerencie os livros e mantenha seu acervo sempre em dia</p>
-        <div class="cards">
-          <div class="card">
-            <span>Livros no acervo:</span>
-            <!--span é o rotulo do card, e strong é o valor do card-->
-            <strong><?php echo (int) $resumo['total_titulos']; ?></strong>
-          </div>
+      <main class="conteudo">
+        <section>
+          <h1>Histórias bem organizadas</h1>
+          <p class="subtitulo">Gerencie os livros e mantenha seu acervo sempre em dia</p>
+        
+          <div class="cards">
+            <div class="card">
+              <span>Livros no acervo:</span>
+              <!--span é o rotulo do card, e strong é o valor do card-->
+              <strong><?php echo (int) $resumo['total_titulos']; ?></strong>
+            </div>
 
-          <div class="card">
-            <span>Exemplares disponíveis:</span>
-            <strong><?php echo (int) $resumo['total_exemplares']; ?></strong>
+            <div class="card">
+              <span>Exemplares disponíveis:</span>
+              <strong><?php echo (int) $resumo['total_exemplares']; ?></strong>
+            </div>
           </div>
-        </div>
-      </section>
-      <form method="get" action="index.php">
-        <input type="text" name="busca" placeholder="Buscar por título ou autor">
-        <button type="submit">Buscar</button>
-      </form>
-      <section>
-        <h2>Livros cadastrados</h2> 
-        <table> <!-- Tabela para exibir os livros cadastrados -->
-          <thead> <!-- Cabeçalho da tabela -->
-            <tr> <!--cria as linhas na tabela-->
-              <th>Título</th>
-              <th>Autor</th>
-              <th>Valor</th>
-              <th>Quantidade</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody> <!-- Corpo da tabela -->
-            <?php foreach ($livros as $livro): ?> <!--foreach para percorrer o array de livros e exibir cada livro em uma linha da tabela-->
-              <tr>
-                <td><?php echo htmlspecialchars($livro['titulo'], ENT_QUOTES, 'UTF-8'); ?></td>
-                <td><?php echo htmlspecialchars($livro['autor'], ENT_QUOTES, 'UTF-8'); ?></td>
-                <td><?php echo htmlspecialchars($livro['valor'], ENT_QUOTES, 'UTF-8'); ?></td>
-                <td><?php echo htmlspecialchars($livro['quantidade'], ENT_QUOTES, 'UTF-8'); ?></td>
-                <!--o ENT_QUOTES é usado para escapar aspas simples e duplas, evitando problemas de segurança como XSS (Cross-Site Scripting)-->
-                <!-- UTF-8 é usado para garantir que os caracteres especiais sejam exibidos corretamente na página -->
-                <td>
-                  <a href="editar.php?id=<?php echo (int) $livro['id']; ?>">Editar</a>
-                  <!-- O link de edição envia o ID do livro para o arquivo editar.php, que irá carregar os dados do livro para edição -->
-                </td>
-              
-                <td>
-                  <form method="POST" action="delete.php" onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
-                    <input type="hidden" name="id" value="<?php echo $livro['id']; ?>">
-                    <button type="submit">Excluir</button>
-                    <!-- O botão de exclusão envia o ID do livro para o arquivo delete.php, que irá processar a exclusão do livro no banco de dados -->
-                  </form>
-                </td>
-                </tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-      </section>
-    </main>
+      
+        <div class="painel">
+          <h2>Seu acervo</h2>
+
+        <form method="get" action="index.php" class="busca">
+          <input type="text" name="busca" placeholder="Buscar por título ou autor" value="<?php echo htmlspecialchars($_GET['busca'], ENT_QUOTES, 'UTF-8'); ?>">
+          <button type="submit">Buscar</button>
+        </form>
+
+          <table> <!-- Tabela para exibir os livros cadastrados -->
+            <thead> <!-- Cabeçalho da tabela -->
+              <tr> <!--cria as linhas na tabela-->
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Valor</th>
+                <th>Quantidade</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody> <!-- Corpo da tabela -->
+              <?php foreach ($livros as $livro): ?> <!--foreach para percorrer o array de livros e exibir cada livro em uma linha da tabela-->
+                <tr>
+                  <td><?php echo htmlspecialchars($livro['titulo'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?php echo htmlspecialchars($livro['autor'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?php echo htmlspecialchars($livro['valor'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?php echo htmlspecialchars($livro['quantidade'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <!--o ENT_QUOTES é usado para escapar aspas simples e duplas, evitando problemas de segurança como XSS (Cross-Site Scripting)-->
+                  <!-- UTF-8 é usado para garantir que os caracteres especiais sejam exibidos corretamente na página -->
+                  <td>
+                    <button type="button" class="btn-editar"
+                      data-id="<?php echo (int) $livro['id']; ?>"
+                      data-titulo="<?php echo htmlspecialchars($livro['titulo'], ENT_QUOTES, 'UTF-8'); ?>"
+                      data-autor="<?php echo htmlspecialchars($livro['autor'], ENT_QUOTES, 'UTF-8'); ?>"
+                      data-valor="<?php echo htmlspecialchars($livro['valor'], ENT_QUOTES, 'UTF-8'); ?>"
+                      data-quantidade="<?php echo (int) $livro['quantidade']; ?>">
+                      Editar
+                    </button>
+                    <!-- O link de edição envia o ID do livro para o arquivo editar.php, que irá carregar os dados do livro para edição -->
+                    <form method="POST" action="delete.php" onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
+                      <input type="hidden" name="id" value="<?php echo (int) $livro['id']; ?>">
+                      <button type="submit" class="btn-excluir">Excluir</button>
+                      <!-- O botão de exclusão envia o ID do livro para o arquivo delete.php, que irá processar a exclusão do livro no banco de dados -->
+                    </form>
+                  </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
+
+    <dialog id="modal-editar" class="modal">
+      <h2>Editar livro</h2>
+
+      <form method="post" action="editar.php" class="formulario">
+        <input type="hidden" name="id">
+
+        <div>
+          <label for="edit-titulo">Título</label>
+          <input type="text" id="edit-titulo" name="titulo" required>
+        </div>
+
+        <div>
+          <label for="edit-autor">Autor</label>
+          <input type="text" id="edit-autor" name="autor" required>
+        </div>
+
+        <div>
+          <label for="edit-valor">Valor</label>
+          <input type="number" id="edit-valor" name="valor" step="0.01" required>
+        </div>
+
+        <div>
+          <label for="edit-quantidade">Quantidade</label>
+          <input type="number" id="edit-quantidade" name="quantidade" required>
+        </div>
+
+        <div class="modal-botoes">
+          <button type="button" id="fechar-modal" class="btn-cancelar">Cancelar</button>
+          <button type="submit">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="main.js"></script>
   </body>
 </html>

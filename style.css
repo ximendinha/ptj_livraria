@@ -111,3 +111,154 @@ body {
     height: auto;
   }
 }
+
+.subtitulo {
+  color: var(--texto-suave);
+  margin: 0 0 24px;
+}
+
+.painel {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* busca */
+.busca {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.busca input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.busca button {
+  padding: 10px 16px;
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  background: var(--fundo);
+  padding: 12px;
+}
+
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--borda);
+}
+
+tbody tr:hover {
+  background: #fafbf7;
+}
+
+/* botões de ação */
+.btn-editar,
+.btn-excluir {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-editar {
+  background: var(--verde-claro);
+  color: var(--verde);
+  border: none;
+}
+
+.btn-excluir {
+  background: transparent;
+  color: var(--vermelho);
+  border: 1px solid var(--vermelho);
+}
+
+td form {
+  display: inline;
+}
+
+td:last-child {
+  white-space: nowrap;
+}
+
+.formulario {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.formulario label {
+  display: block;
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin-bottom: 6px;
+}
+
+.formulario input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.formulario button {
+  padding: 10px 16px;
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+dialog.modal {
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  width: min(480px, 90vw);
+}
+
+dialog.modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-cancelar {
+  background: transparent !important;
+  color: var(--texto) !important;
+  border: 1px solid var(--borda) !important;
+}
