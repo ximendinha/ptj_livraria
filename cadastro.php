@@ -22,5 +22,6 @@ $stmt->execute([
     ":quantidade" => $quantidade
 ]);
 
-echo "Livro cadastrado com sucesso!";
+header('Location: index.php');
+exit;
 ?>

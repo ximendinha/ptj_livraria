@@ -13,4 +13,6 @@ require_once "conexao.php";
     $stmt->execute([':id' => $id]);
 }
 
+header('Location: index.php');
+exit;
 ?>
