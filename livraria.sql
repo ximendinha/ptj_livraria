@@ -24,6 +24,9 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+CREATE DATABASE IF NOT EXISTS `livraria` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `livraria`;
+
 -- Estrutura para tabela `livros`
 --
 
